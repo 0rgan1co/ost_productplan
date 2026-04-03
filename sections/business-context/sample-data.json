@@ -1,0 +1,17 @@
+{
+  "project": { "id": "proj-1", "name": "App de Salud Mental para Jóvenes" },
+  "context": {
+    "northStar": {
+      "value": "Lograr que el 40% de los usuarios activos registren su estado emocional al menos 4 veces por semana durante el primer mes, como indicador adelantado de retención a 90 días.",
+      "updatedAt": "2024-11-10T09:15:00Z"
+    },
+    "targetSegment": {
+      "value": "Jóvenes de 18-28 años con ansiedad leve-moderada que ya usan apps de bienestar pero abandonan por falta de hábito. Su trabajo principal: gestionar el estrés sin necesidad de terapia formal. Dolor clave: las apps actuales requieren demasiado tiempo o parecen clínicas. Ganancia esperada: sentirse más en control de su estado emocional con mínimo esfuerzo diario.",
+      "updatedAt": "2024-11-08T14:30:00Z"
+    },
+    "keyConstraints": {
+      "value": "",
+      "updatedAt": null
+    }
+  }
+}

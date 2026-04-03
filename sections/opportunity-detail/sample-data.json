@@ -1,0 +1,185 @@
+{
+  "_meta": {
+    "models": {
+      "Opportunity": "Nodo del árbol OST. Vista de detalle completo con evidencia, hipótesis y experimentos.",
+      "Evidence": "Evidencia concreta que justifica la oportunidad. Tipos: cita (requiere fuente), hecho, observacion.",
+      "Hypothesis": "Supuesto falseable con ciclo de vida completo. Solo campo description — sin título separado.",
+      "Experiment": "Prueba diseñada con criterio de éxito obligatorio. effort/impact: 'bajo'|'medio'|'alto'. status: 'to do'|'en curso'|'terminada'."
+    }
+  },
+  "project": {
+    "id": "proj-1",
+    "name": "App de Salud Mental para Jóvenes"
+  },
+  "opportunity": {
+    "id": "opp-2",
+    "title": "El usuario no recuerda registrar su estado emocional",
+    "description": "El check-in diario depende de que el usuario recuerde hacerlo por su cuenta. Sin un disparador externo confiable, el hábito se rompe en los primeros días de distracción.",
+    "outcome": "Incrementar la tasa de check-ins diarios del 28% al 60% en usuarios activos de semana 2-4.",
+    "status": "activa",
+    "createdAt": "2024-09-15"
+  },
+  "evidence": [
+    {
+      "id": "ev-4",
+      "type": "cita",
+      "content": "\"Me olvido de abrirla. No es que no quiera, es que el día se va y ya no me acuerdo.\"",
+      "source": "Entrevista usuario #7, Sep 2024",
+      "createdAt": "2024-09-16"
+    },
+    {
+      "id": "ev-9",
+      "type": "cita",
+      "content": "\"Si no me llega algo que me recuerde, simplemente no existe para mí en el momento.\"",
+      "source": "Entrevista usuario #14, Oct 2024",
+      "createdAt": "2024-10-03"
+    },
+    {
+      "id": "ev-5",
+      "type": "observacion",
+      "content": "El 55% de los check-ins se hacen en las primeras 2 horas después de instalar la app, cuando la motivación es máxima.",
+      "source": null,
+      "createdAt": "2024-10-10"
+    },
+    {
+      "id": "ev-10",
+      "type": "hecho",
+      "content": "Los usuarios que configuran una notificación tienen 3.2x más check-ins semanales que los que no la configuran.",
+      "source": null,
+      "createdAt": "2024-10-18"
+    },
+    {
+      "id": "ev-11",
+      "type": "observacion",
+      "content": "La mayor caída en check-ins ocurre entre el día 5 y el día 9 de uso. Coincide con la pérdida del efecto novedad.",
+      "source": null,
+      "createdAt": "2024-11-01"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "hyp-4",
+      "description": "Si enviamos notificaciones en la ventana horaria donde el usuario históricamente ha registrado check-ins, la tasa de apertura y completado aumentará significativamente respecto a un horario fijo.",
+      "status": "en curso",
+      "result": null,
+      "createdAt": "2024-09-20",
+      "experiments": [
+        {
+          "id": "exp-1",
+          "hypothesisId": "hyp-4",
+          "type": "prueba_usabilidad",
+          "description": "A/B test: grupo control con notificación a las 20:00 fija vs. grupo experimental con notificación en la ventana de mayor actividad histórica del usuario.",
+          "successCriterion": "El grupo experimental tiene al menos 25% más check-ins completados en 2 semanas que el grupo control.",
+          "effort": "medio",
+          "impact": "alto",
+          "status": "en curso",
+          "result": null,
+          "priorityScore": 1.5
+        },
+        {
+          "id": "exp-2",
+          "hypothesisId": "hyp-4",
+          "type": "entrevista",
+          "description": "Entrevistar a 8 usuarios sobre cuál sería el momento ideal del día para recibir un recordatorio de check-in y qué formato les resultaría menos intrusivo.",
+          "successCriterion": "Identificar al menos 3 patrones de ventana horaria preferida con más del 60% de coincidencia entre usuarios entrevistados.",
+          "effort": "bajo",
+          "impact": "medio",
+          "status": "terminada",
+          "result": "Se identificaron 4 ventanas: mañana temprano (7-9h), mediodía (13-14h), tarde-noche (19-21h) y noche (22-23h). El 75% prefiere tarde-noche.",
+          "priorityScore": 2.0
+        }
+      ]
+    },
+    {
+      "id": "hyp-5",
+      "description": "Si el usuario puede registrar su estado emocional en 2 toques desde la pantalla de inicio sin abrir la app, la fricción del hábito se reduce lo suficiente para que el olvido deje de ser el motivo principal de abandono.",
+      "status": "en curso",
+      "result": null,
+      "createdAt": "2024-10-05",
+      "experiments": [
+        {
+          "id": "exp-3",
+          "hypothesisId": "hyp-5",
+          "type": "prototipo",
+          "description": "Prototipar un widget iOS/Android que muestre 5 emojis de estado emocional. El usuario toca uno y se registra el check-in sin abrir la app.",
+          "successCriterion": "Al menos el 40% de los usuarios que instalan el widget lo usan en 5 de los primeros 7 días.",
+          "effort": "alto",
+          "impact": "alto",
+          "status": "to do",
+          "result": null,
+          "priorityScore": 1.0
+        },
+        {
+          "id": "exp-4",
+          "hypothesisId": "hyp-5",
+          "type": "smoke_test",
+          "description": "Landing page describiendo el widget con botón \"Quiero ser beta tester\". Medir intención antes de construir.",
+          "successCriterion": "Al menos 30% de los usuarios que ven la landing hacen clic en el botón de beta tester.",
+          "effort": "bajo",
+          "impact": "alto",
+          "status": "terminada",
+          "result": "38% de click-through rate. 127 usuarios se apuntaron a la beta en 48 horas. Validada la demanda.",
+          "priorityScore": 3.0
+        }
+      ]
+    },
+    {
+      "id": "hyp-6",
+      "description": "Si simplificamos el check-in a una única pregunta (¿cómo te sientes hoy? en escala 1-5), el tiempo de completado baja de 2 minutos a 10 segundos y eso elimina la barrera de esfuerzo percibido.",
+      "status": "to do",
+      "result": null,
+      "createdAt": "2024-11-10",
+      "experiments": []
+    }
+  ],
+  "topExperiments": [
+    {
+      "experiment": {
+        "id": "exp-4",
+        "hypothesisId": "hyp-5",
+        "type": "smoke_test",
+        "description": "Landing page describiendo el widget con botón \"Quiero ser beta tester\".",
+        "successCriterion": "Al menos 30% de los usuarios que ven la landing hacen clic en el botón de beta tester.",
+        "effort": "bajo",
+        "impact": "alto",
+        "status": "terminada",
+        "result": "38% de click-through rate. 127 usuarios se apuntaron a la beta en 48 horas. Validada la demanda.",
+        "priorityScore": 3.0
+      },
+      "hypothesisTitle": "Widget de home screen para check-in rápido",
+      "priorityScore": 3.0
+    },
+    {
+      "experiment": {
+        "id": "exp-2",
+        "hypothesisId": "hyp-4",
+        "type": "entrevista",
+        "description": "Entrevistar a 8 usuarios sobre el momento ideal del día para recibir recordatorios.",
+        "successCriterion": "Identificar al menos 3 patrones de ventana horaria preferida.",
+        "effort": "bajo",
+        "impact": "medio",
+        "status": "terminada",
+        "result": "Se identificaron 4 ventanas. El 75% prefiere tarde-noche (19-21h).",
+        "priorityScore": 2.0
+      },
+      "hypothesisTitle": "Notificación inteligente por ventana horaria",
+      "priorityScore": 2.0
+    },
+    {
+      "experiment": {
+        "id": "exp-1",
+        "hypothesisId": "hyp-4",
+        "type": "prueba_usabilidad",
+        "description": "A/B test notificación fija vs. notificación en ventana de mayor actividad histórica.",
+        "successCriterion": "El grupo experimental tiene al menos 25% más check-ins en 2 semanas.",
+        "effort": "medio",
+        "impact": "alto",
+        "status": "en curso",
+        "result": null,
+        "priorityScore": 1.5
+      },
+      "hypothesisTitle": "Notificación inteligente por ventana horaria",
+      "priorityScore": 1.5
+    }
+  ]
+}

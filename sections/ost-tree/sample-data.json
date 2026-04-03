@@ -1,0 +1,203 @@
+{
+  "_meta": {
+    "models": {
+      "Opportunity": "Nodo del árbol OST. Representa un problema o necesidad del usuario. Puede tener oportunidades hijas formando una jerarquía. Tiene un estado (activa/descartada) y puede archivarse.",
+      "OpportunityEvidence": "Evidencia concreta que justifica la existencia de una oportunidad. Puede ser una cita de usuario, un hecho observable, o una observación de comportamiento.",
+      "Hypothesis": "Supuesto falseable sobre cómo resolver una oportunidad. Tiene un ciclo de vida explícito.",
+      "Experiment": "Prueba diseñada para validar o invalidar una hipótesis."
+    },
+    "relationships": [
+      "Opportunity puede tener hijos de tipo Opportunity (parentId referencia a otra Opportunity)",
+      "Opportunity has many OpportunityEvidence",
+      "Opportunity has many Hypothesis",
+      "Hypothesis has many Experiment"
+    ]
+  },
+  "project": {
+    "id": "proj-1",
+    "name": "App de Salud Mental para Jóvenes"
+  },
+  "opportunities": [
+    {
+      "id": "opp-1",
+      "parentId": null,
+      "title": "Los usuarios no mantienen hábitos de autocuidado a largo plazo",
+      "description": "Identificamos que la mayoría de usuarios que inician rutinas de bienestar las abandona antes de las 3 semanas. No es falta de motivación inicial, sino ausencia de un sistema que los sostenga cuando la motivación decae.",
+      "status": "activa",
+      "isArchived": false,
+      "isExpanded": true,
+      "evidenceCount": 5,
+      "hypothesisCount": 3,
+      "activeHypothesisCount": 2,
+      "experimentCount": 4,
+      "activeExperimentCount": 1,
+      "createdAt": "2024-09-10"
+    },
+    {
+      "id": "opp-2",
+      "parentId": "opp-1",
+      "title": "El usuario no recuerda registrar su estado emocional",
+      "description": "El check-in diario depende de que el usuario recuerde hacerlo por su cuenta. Sin un disparador externo confiable, el hábito se rompe en los primeros días de distracción.",
+      "status": "activa",
+      "isArchived": false,
+      "isExpanded": true,
+      "evidenceCount": 3,
+      "hypothesisCount": 2,
+      "activeHypothesisCount": 2,
+      "experimentCount": 2,
+      "activeExperimentCount": 1,
+      "createdAt": "2024-09-15"
+    },
+    {
+      "id": "opp-3",
+      "parentId": "opp-1",
+      "title": "Las notificaciones se perciben como intrusivas",
+      "description": "Los usuarios desactivan las notificaciones de la app en la primera semana porque sienten que interrumpen en momentos inapropiados y con mensajes que no se sienten personales.",
+      "status": "activa",
+      "isArchived": false,
+      "isExpanded": false,
+      "evidenceCount": 2,
+      "hypothesisCount": 1,
+      "activeHypothesisCount": 1,
+      "experimentCount": 1,
+      "activeExperimentCount": 0,
+      "createdAt": "2024-09-20"
+    },
+    {
+      "id": "opp-4",
+      "parentId": "opp-1",
+      "title": "El progreso no es visible ni significativo para el usuario",
+      "description": "Los usuarios no perciben avance aunque lleven semanas usando la app. La falta de visualización del progreso desmotiva continuar, especialmente cuando el bienestar emocional no tiene métricas obvias.",
+      "status": "activa",
+      "isArchived": false,
+      "isExpanded": false,
+      "evidenceCount": 4,
+      "hypothesisCount": 2,
+      "activeHypothesisCount": 1,
+      "experimentCount": 3,
+      "activeExperimentCount": 1,
+      "createdAt": "2024-10-01"
+    },
+    {
+      "id": "opp-5",
+      "parentId": null,
+      "title": "Fricción en el onboarding aleja a usuarios en el primer día",
+      "description": "El flujo de configuración inicial pide demasiada información antes de que el usuario experimente valor. Muchos abandonan antes de completar el perfil.",
+      "status": "activa",
+      "isArchived": false,
+      "isExpanded": true,
+      "evidenceCount": 6,
+      "hypothesisCount": 2,
+      "activeHypothesisCount": 1,
+      "experimentCount": 2,
+      "activeExperimentCount": 0,
+      "createdAt": "2024-10-08"
+    },
+    {
+      "id": "opp-6",
+      "parentId": "opp-5",
+      "title": "El usuario no entiende el valor de la app antes de registrarse",
+      "description": "La pantalla de bienvenida no comunica claramente qué problema resuelve la app ni qué pueden esperar los usuarios en su primera semana.",
+      "status": "descartada",
+      "isArchived": false,
+      "isExpanded": false,
+      "evidenceCount": 2,
+      "hypothesisCount": 1,
+      "activeHypothesisCount": 0,
+      "experimentCount": 1,
+      "activeExperimentCount": 0,
+      "createdAt": "2024-10-12"
+    },
+    {
+      "id": "opp-7",
+      "parentId": null,
+      "title": "Usuarios con ansiedad no encuentran soporte en momentos de crisis leve",
+      "description": "En episodios de ansiedad moderada, los usuarios buscan respuestas rápidas pero la app solo ofrece ejercicios que requieren 10+ minutos de concentración. Necesitan intervenciones de 1-2 minutos.",
+      "status": "activa",
+      "isArchived": false,
+      "isExpanded": false,
+      "evidenceCount": 0,
+      "hypothesisCount": 1,
+      "activeHypothesisCount": 1,
+      "experimentCount": 0,
+      "activeExperimentCount": 0,
+      "createdAt": "2024-11-03"
+    },
+    {
+      "id": "opp-8",
+      "parentId": "opp-2",
+      "title": "Los horarios de recordatorio no se adaptan a la rutina del usuario",
+      "description": "Los recordatorios se configuran una sola vez durante el onboarding y no se ajustan cuando los patrones de vida del usuario cambian (trabajo por turnos, viajes, fines de semana).",
+      "status": "activa",
+      "isArchived": false,
+      "isExpanded": false,
+      "evidenceCount": 1,
+      "hypothesisCount": 1,
+      "activeHypothesisCount": 1,
+      "experimentCount": 1,
+      "activeExperimentCount": 1,
+      "createdAt": "2024-10-25"
+    }
+  ],
+  "recentEvidence": {
+    "opp-1": [
+      {
+        "id": "ev-1",
+        "type": "cita",
+        "content": "\"Empiezo bien la primera semana, pero cuando tengo un día malo simplemente no abro la app y ya no vuelvo.\"",
+        "source": "Entrevista usuario #12, Oct 2024"
+      },
+      {
+        "id": "ev-2",
+        "type": "observacion",
+        "content": "El 68% de usuarios activos en semana 1 no registran actividad en semana 3.",
+        "source": "Analytics dashboard, Nov 2024"
+      },
+      {
+        "id": "ev-3",
+        "type": "hecho",
+        "content": "La tasa de retención a 30 días es del 14%, frente al 40% promedio en apps de salud.",
+        "source": "Reporte de producto Q3 2024"
+      }
+    ],
+    "opp-2": [
+      {
+        "id": "ev-4",
+        "type": "cita",
+        "content": "\"Me olvido de abrirla. No es que no quiera, es que el día se va y ya no me acuerdo.\"",
+        "source": "Entrevista usuario #7, Sep 2024"
+      },
+      {
+        "id": "ev-5",
+        "type": "observacion",
+        "content": "El 55% de los check-ins se hacen en las primeras 2 horas después de instalar la app.",
+        "source": "Analytics dashboard, Oct 2024"
+      }
+    ],
+    "opp-5": [
+      {
+        "id": "ev-6",
+        "type": "hecho",
+        "content": "El 42% de los usuarios que inician el onboarding no lo completan.",
+        "source": "Funnel de conversión, Oct 2024"
+      },
+      {
+        "id": "ev-7",
+        "type": "cita",
+        "content": "\"Me pidió demasiadas cosas antes de dejarme probar algo. Lo dejé ahí.\"",
+        "source": "Reseña App Store, Nov 2024"
+      }
+    ]
+  },
+  "hypothesesSummary": {
+    "opp-1": [
+      { "id": "hyp-1", "title": "Sistema de micro-compromisos diarios", "status": "en curso" },
+      { "id": "hyp-2", "title": "Recordatorio contextual basado en patrones", "status": "en curso" },
+      { "id": "hyp-3", "title": "Resumen semanal motivacional", "status": "terminada" }
+    ],
+    "opp-2": [
+      { "id": "hyp-4", "title": "Notificación inteligente por ventana horaria", "status": "en curso" },
+      { "id": "hyp-5", "title": "Widget de home screen para check-in rápido", "status": "en curso" }
+    ]
+  }
+}

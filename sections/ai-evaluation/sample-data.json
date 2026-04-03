@@ -1,0 +1,59 @@
+{
+  "project": { "id": "proj-1", "name": "App de Salud Mental para Jóvenes" },
+  "opportunity": {
+    "id": "opp-2",
+    "title": "El usuario no recuerda registrar su estado emocional",
+    "status": "activa"
+  },
+  "evaluations": [
+    {
+      "id": "eval-1",
+      "opportunityId": "opp-2",
+      "createdAt": "2024-11-12T14:32:00Z",
+      "model": "claude-sonnet-4-6",
+      "rawText": "Análisis completo de la oportunidad...",
+      "sections": [
+        {
+          "title": "Fortalezas",
+          "content": "La oportunidad está bien sustentada: 5 piezas de evidencia de calidad, incluyendo datos cuantitativos (3.2x más check-ins con notificación) y citas directas de usuarios. El smoke test del widget ya validó demanda real con 38% CTR y 127 beta testers. Existe una hipótesis activa con experimento en curso bien diseñado."
+        },
+        {
+          "title": "Brechas",
+          "content": "La hipótesis de 'check-in de 10 segundos' no tiene ningún experimento asociado pese a ser la de menor esfuerzo potencial. Falta evidencia sobre por qué los usuarios que sí tienen notificación configurada igualmente abandonan después de la semana 2. El criterio de éxito del A/B test (25% más check-ins) no está vinculado a un outcome de negocio claro."
+        },
+        {
+          "title": "Recomendaciones",
+          "content": "Priorizar el diseño de un experimento para la hipótesis de check-in de 10 segundos antes de invertir en el widget (menor esfuerzo, aprendizaje más rápido). Añadir evidencia sobre el abandono post-semana-2 en usuarios con notificación activa. Reformular el outcome de la oportunidad para vincular el % de check-ins directamente con retención a 30 días."
+        },
+        {
+          "title": "Experimentos sugeridos",
+          "content": "1. Prototipo de check-in de una pregunta (esfuerzo 1, impacto estimado 4): mostrar una única pantalla con emoji scale al abrir la app. Criterio: 50% de usuarios completan el check-in en <10 segundos. \n2. Entrevista de seguimiento (esfuerzo 1, impacto 3): 6 usuarios que tienen notificación activa pero dejaron de hacer check-in. Criterio: identificar el patrón de abandono post-semana-2."
+        }
+      ]
+    }
+  ],
+  "conversation": [
+    {
+      "id": "msg-1",
+      "role": "assistant",
+      "content": "He analizado la oportunidad con toda la evidencia disponible. La mayor brecha que veo es que la hipótesis de check-in de 10 segundos no tiene experimentos. Es probablemente tu mejor apuesta: menor esfuerzo que el widget y aprendizaje más rápido. ¿Quieres que te proponga un diseño experimental concreto?",
+      "hasSuggestion": false,
+      "createdAt": "2024-11-12T14:33:00Z"
+    },
+    {
+      "id": "msg-2",
+      "role": "user",
+      "content": "Sí, propón el experimento. Y también actualiza el outcome de la oportunidad para que sea más específico.",
+      "hasSuggestion": false,
+      "createdAt": "2024-11-12T14:34:00Z"
+    },
+    {
+      "id": "msg-3",
+      "role": "assistant",
+      "content": "Aquí va el experimento y el outcome actualizado:\n\n**Experimento propuesto:**\nTipo: Prototipo · Esfuerzo: 1 · Impacto estimado: 4\nDescripción: Reemplazar el check-in actual por una única pantalla con 5 emojis de estado emocional. El usuario toca uno y listo.\nCriterio de éxito: Al menos el 50% de los usuarios que abren la app completan el check-in en menos de 10 segundos durante 5 días consecutivos.\n\n**Outcome actualizado:**\n\"Incrementar la tasa de check-ins semanales de 1.8 a 4+ por usuario activo en semanas 2-4, como indicador adelantado de retención a 30 días.\"",
+      "hasSuggestion": true,
+      "suggestionSummary": "Añadir experimento 'Check-in emoji de 10 segundos' + actualizar outcome",
+      "createdAt": "2024-11-12T14:35:00Z"
+    }
+  ]
+}

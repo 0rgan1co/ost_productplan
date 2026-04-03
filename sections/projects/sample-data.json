@@ -1,0 +1,79 @@
+{
+  "_meta": {
+    "models": {
+      "Project": "Contenedor organizacional de un árbol OST. Agrupa oportunidades, hipótesis y experimentos bajo un objetivo de negocio común. Tiene miembros con roles diferenciados.",
+      "ProjectMember": "Relación entre un usuario y un proyecto, con un rol que determina sus permisos: admin (gestión total), usuario (lectura y escritura), viewer (solo lectura)."
+    },
+    "relationships": [
+      "Project has many ProjectMember",
+      "ProjectMember belongs to Project",
+      "The current user appears in each project with their specific role"
+    ]
+  },
+  "currentUser": {
+    "id": "user-001",
+    "name": "Alex Morgan",
+    "email": "alex@company.com",
+    "avatarUrl": null
+  },
+  "projects": [
+    {
+      "id": "proj-001",
+      "name": "App Mobile — Retención M1",
+      "description": "Árbol OST enfocado en incrementar la retención de usuarios en el primer mes. Objetivo: pasar de 22% a 40% de retención M1.",
+      "currentUserRole": "admin",
+      "opportunityCount": 8,
+      "lastActivityAt": "2026-03-29T16:42:00Z",
+      "members": [
+        { "id": "user-001", "name": "Alex Morgan", "email": "alex@company.com", "role": "admin", "avatarUrl": null },
+        { "id": "user-002", "name": "Sara Linde", "email": "sara@company.com", "role": "usuario", "avatarUrl": null },
+        { "id": "user-003", "name": "Tomás Ruiz", "email": "tomas@company.com", "role": "usuario", "avatarUrl": null },
+        { "id": "user-004", "name": "Mia Chen", "email": "mia@company.com", "role": "viewer", "avatarUrl": null },
+        { "id": "user-005", "name": "David Park", "email": "david@company.com", "role": "viewer", "avatarUrl": null }
+      ]
+    },
+    {
+      "id": "proj-002",
+      "name": "Plataforma B2B — Onboarding",
+      "description": "Discovery centrado en reducir el tiempo de activación de cuentas nuevas en el producto B2B. Target: activación en menos de 3 días.",
+      "currentUserRole": "usuario",
+      "opportunityCount": 5,
+      "lastActivityAt": "2026-03-28T09:15:00Z",
+      "members": [
+        { "id": "user-006", "name": "Laura Vega", "email": "laura@company.com", "role": "admin", "avatarUrl": null },
+        { "id": "user-001", "name": "Alex Morgan", "email": "alex@company.com", "role": "usuario", "avatarUrl": null },
+        { "id": "user-007", "name": "Carlos Nieto", "email": "carlos@company.com", "role": "usuario", "avatarUrl": null }
+      ]
+    },
+    {
+      "id": "proj-003",
+      "name": "Checkout Simplificado",
+      "description": "Reducir la fricción en el flujo de pago. Actualmente el 34% de usuarios abandona en el paso de confirmación.",
+      "currentUserRole": "viewer",
+      "opportunityCount": 3,
+      "lastActivityAt": "2026-03-25T11:30:00Z",
+      "members": [
+        { "id": "user-008", "name": "Isabel Mora", "email": "isabel@company.com", "role": "admin", "avatarUrl": null },
+        { "id": "user-009", "name": "René Blanc", "email": "rene@company.com", "role": "usuario", "avatarUrl": null },
+        { "id": "user-001", "name": "Alex Morgan", "email": "alex@company.com", "role": "viewer", "avatarUrl": null }
+      ]
+    },
+    {
+      "id": "proj-004",
+      "name": "Notificaciones y Re-engagement",
+      "description": "",
+      "currentUserRole": "admin",
+      "opportunityCount": 0,
+      "lastActivityAt": "2026-03-30T08:00:00Z",
+      "members": [
+        { "id": "user-001", "name": "Alex Morgan", "email": "alex@company.com", "role": "admin", "avatarUrl": null }
+      ]
+    }
+  ],
+  "roleOptions": ["admin", "usuario", "viewer"],
+  "inviteState": {
+    "email": "",
+    "role": "usuario",
+    "status": "idle"
+  }
+}
